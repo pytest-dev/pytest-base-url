@@ -38,7 +38,7 @@ def pytest_configure(config):
     base_url = config.getoption("base_url") or config.getini("base_url")
     if base_url is not None:
         config.option.base_url = base_url
-        metadata = config.pluginmanager.getplugin("metadata")
+        metadata = config.pluginmanager.get_plugin("metadata")
         if metadata:
             try:
                 from pytest_metadata.plugin import metadata_key
